@@ -1,17 +1,34 @@
-import { useState } from 'react'
+function Welcome(){
+  return(
+    <div>
+      <p>Welcome to my App</p>
+    </div>
+  )
+}
 
-function App() {
-    const [count, setCount] = useState(0)
+function About(){
+  return(
+  <div> 
+    <p>This is my first project</p>
+  </div>
+  )
+}
 
-    return (
-        <div>
-            <h1>Counter: {count}</h1>
 
-            <button onClick={() => setCount(count + 1)}>
-                Increase
-            </button>
-        </div>
-    )
+
+function App(){
+  const age = 20;
+  const name = "Dhanush"
+  return(
+    <div>
+      
+      <h1>Im {name}</h1>
+      <h2>My age is {age}</h2>
+      <Welcome />
+      <About />
+      
+    </div>
+  )
 }
 
 export default App
