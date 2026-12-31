@@ -1,13 +1,17 @@
 import { useState } from "react";
-function App(){
-  const [isloggedin , setloggedin] = useState(false);
-  return(
-    <div>
-      {
-        isloggedin ? (<h1> Welcome </h1>) : (<h1>Please Login </h1>)
-      }
-      <button onClick={()=> setloggedin(!isloggedin)}>Login / Logout</button>
-    </div>
-  )
+
+function App() {
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+    return (
+        <div>
+            <button onClick={() => setIsLoggedIn(!isLoggedIn)}>
+                Login / Logout
+            </button>
+
+            {isLoggedIn && <h1>Welcome back!</h1>}
+        </div>
+    )
 }
-export default App
+
+export default App;
