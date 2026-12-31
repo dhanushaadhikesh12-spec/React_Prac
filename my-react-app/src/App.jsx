@@ -1,34 +1,37 @@
+import { useState } from "react";
 function Welcome(){
   return(
     <div>
-      <p>Welcome to my App</p>
+    <h1>Student dashboard</h1>
     </div>
   )
 }
 
-function About(){
-  return(
-  <div> 
-    <p>This is my first project</p>
-  </div>
-  )
-}
-
-
-
-function App(){
-  const age = 20;
-  const name = "Dhanush"
+function Student({name , course , age }){
   return(
     <div>
-      
-      <h1>Im {name}</h1>
-      <h2>My age is {age}</h2>
-      <Welcome />
-      <About />
-      
+      <p>Student : {name}</p>
+      <p>Couse : {course}</p>
+      <p> Age : {age}</p>
+
     </div>
   )
 }
 
-export default App
+function App(){
+  const [count,setCount] = useState(0);
+  return(
+    <>
+    <Welcome />
+    <Student name = "Dhanush" course= "Cs" age={20}/>
+    <Student name="Sidd" course = "CSE" age ={19}/>
+    <Student name="Sree" course= "AIML" age = {30}/>
+    <p>Count : {count}</p>
+    <button onClick={()=>setCount(count+1)}>Add</button>
+    <button onClick={()=>setCount(count-1)}>Subtract</button>
+    <button onClick={()=>setCount(0)}>Reset</button>
+    </>
+  )
+
+}
+export default App;
